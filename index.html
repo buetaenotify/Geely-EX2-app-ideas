@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>EX2 วางแผนแบต</title>
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="EX2 แบต">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0f766e; overflow: hidden; }
+    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #f0fdfa; }
+    #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+              gap: 18px; background: linear-gradient(160deg, #0f766e, #14b8a6); color: #fff;
+              font-family: 'Prompt', system-ui, sans-serif; z-index: 2; transition: opacity .4s; }
+    #splash img { width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    #splash b { font-size: 22px; }
+    #splash small { opacity: .85; }
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <img src="icon-512.png" alt="">
+    <b>EX2 วางแผนแบต</b>
+    <small id="status">กำลังหาตำแหน่ง...</small>
+  </div>
+  <iframe id="app" allow="geolocation" title="EX2 วางแผนแบต"></iframe>
+
+  <script>
+    // ▼▼▼ วาง URL ของ Web app (ลงท้ายด้วย /exec) ที่ได้จาก Apps Script ตรงนี้ ▼▼▼
+    var APP_URL = 'https://script.google.com/macros/s/ใส่_DEPLOYMENT_ID_ตรงนี้/exec';
+
+    var frame = document.getElementById('app');
+    var started = false;
+
+    function start(lat, lng) {
+      if (started) return;
+      started = true;
+      document.getElementById('status').textContent = 'กำลังเปิดแอป...';
+      var q = [];
+      if (lat != null) q.push('lat=' + lat.toFixed(6), 'lng=' + lng.toFixed(6));
+      var action = new URLSearchParams(location.search).get('action'); // ทางลัดจากไอคอน: start / end
+      if (action) q.push('action=' + encodeURIComponent(action));
+      var url = APP_URL + (q.length ? '?' + q.join('&') : '');
+      frame.onload = function () {
+        var sp = document.getElementById('splash');
+        sp.style.opacity = 0;
+        setTimeout(function () { sp.remove(); }, 450);
+      };
+      frame.src = url;
+    }
+
+    // ส่งตำแหน่งปัจจุบันเข้าไปให้แอป (เพราะ Apps Script ขอ GPS เองได้ไม่ทุกเครื่อง)
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        function (p) { start(p.coords.latitude, p.coords.longitude); },
+        function () { start(); },
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+      );
+      setTimeout(function () { start(); }, 9000);
+    } else {
+      start();
+    }
+
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "name": "EX2 วางแผนแบต",
+  "short_name": "EX2 แบต",
+  "description": "คำนวณแบตที่เหลือเมื่อถึงปลายทาง สำหรับ Geely EX2",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f766e",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "เริ่มขับ (บันทึกแบต)",
+      "short_name": "เริ่มขับ",
+      "url": "./?action=start",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "ถึงแล้ว (บันทึกแบต)",
+      "short_name": "ถึงแล้ว",
+      "url": "./?action=end",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
